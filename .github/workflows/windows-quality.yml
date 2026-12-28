@@ -32,6 +32,8 @@ jobs:
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.108
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       - name: Install Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -89,6 +91,8 @@ jobs:
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.108
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       - name: Restore locked x64 solution
         run: dotnet restore TickDown.sln --locked-mode -p:Platform=x64
       - name: Build x64 solution
@@ -116,6 +120,8 @@ jobs:
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.108
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       - name: Restore locked solution
         run: dotnet restore TickDown.sln --locked-mode
       - name: Run coverage risk gate
@@ -150,6 +156,8 @@ jobs:
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.108
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       - name: Restore locked solution
         run: dotnet restore TickDown.sln --locked-mode
       - name: Run countdown mutation gate
@@ -191,6 +199,8 @@ jobs:
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: 10.0.108
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       - name: Restore application
         env:
           BUILD_PLATFORM: ${{ matrix.architecture }}
